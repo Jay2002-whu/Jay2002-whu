@@ -1,0 +1,27 @@
+// Count author-linked commits on public, non-fork default branches owned by this account.
+import {skyline} from './scenes.mjs';
+const name='Jay2002-whu',year=new Date().getUTCFullYear();
+const counts=Array(12).fill(0),languages=counts.map(()=>new Map());
+async function* paginate(path){
+ for(let page=1;;page++){
+  const url=new URL(path,'https://api.github.com');
+  url.searchParams.set('per_page',100);url.searchParams.set('page',page);
+  const res=await fetch(url,{headers:{Authorization:'Bearer '+process.env.GH_TOKEN},signal:AbortSignal.timeout(20000)});
+  if(res.status===409&&path.includes('/commits?'))return;
+  if(!res.ok)throw Error('GitHub API status '+res.status+' on '+url.pathname);
+  const items=await res.json();yield* items;
+  if(items.length<100)return;
+ }
+}
+for await(const repo of paginate('/users/'+name+'/repos?type=owner')){
+ if(repo.private||repo.fork||repo.owner.login!==name||!repo.size)continue;
+ const query=new URLSearchParams({author:name,sha:repo.default_branch,since:year+'-01-01T00:00:00Z',until:(year+1)+'-01-01T00:00:00Z'});
+ for await(const c of paginate('/repos/'+repo.full_name+'/commits?'+query)){
+  if(c.author?.login!==name)continue;
+  const d=new Date(c.commit.author.date);if(d.getUTCFullYear()!==year)continue;
+  const month=d.getUTCMonth(),lang=repo.language||'Other',map=languages[month];
+  counts[month]++;map.set(lang,(map.get(lang)||0)+1);
+ }
+}
+console.log(year,counts);
+skyline(year,counts,languages.map(map=>[...map].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]))[0]?.[0]));
