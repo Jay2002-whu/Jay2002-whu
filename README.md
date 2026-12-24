@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <a href="#research">Research</a>　·　<a href="#selected-publication">Paper</a>　·　<a href="#projects">Projects</a>　·　<a href="#toolbox">Tools</a>　·　<a href="#commit-wuhan">Wuhan</a>　·　<a href="https://jay2002-whu.github.io/jelly-island/"><strong>▶ Play</strong></a>
+  <a href="#research">Research</a>　·　<a href="#selected-publication">Paper</a>　·　<a href="#projects">Projects</a>　·　<a href="#toolbox">Tools</a>　·　<a href="#commit-wuhan">Wuhan</a>　·　<a href="mailto:yangjie1@whu.edu.cn">Email</a><!-- 　·　<a href="https://orcid.org/0000-0000-0000-0000">ORCID</a> -->　·　<a href="https://jay2002-whu.github.io/jelly-island/"><strong>▶ Play</strong></a>
 </p>
 
 <p align="center">
@@ -20,9 +20,9 @@
 
 <table>
 <tr>
-<td width="33%" align="center"><img src="./assets/orbit.svg" alt="卫星从不同视角观测城市" width="100%"><br><strong>Satellite Imagery</strong><br>多视角卫星影像</td>
-<td width="34%" align="center"><img src="./assets/splats.svg" alt="从离散观测到三维城市场景" width="100%"><br><strong>Gaussian Splatting</strong><br>三维高斯重建</td>
-<td width="33%" align="center"><img src="./assets/height.svg" alt="对照参考高程测量建筑高度" width="100%"><br><strong>Geometric Accuracy</strong><br>地表与建筑精度评价</td>
+<td width="33%" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/orbit-night.svg"><img src="./assets/orbit.svg" alt="卫星从不同视角观测城市" width="100%"></picture><br><strong>Satellite Imagery</strong><br>多视角卫星影像</td>
+<td width="34%" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/splats-night.svg"><img src="./assets/splats.svg" alt="从离散观测到三维城市场景" width="100%"></picture><br><strong>Gaussian Splatting</strong><br>三维高斯重建</td>
+<td width="33%" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/height-night.svg"><img src="./assets/height.svg" alt="对照参考高程测量建筑高度" width="100%"></picture><br><strong>Geometric Accuracy</strong><br>地表与建筑精度评价</td>
 </tr>
 </table>
 
@@ -35,20 +35,36 @@ Qiyan Luo, **Jie Yang**, Yingdong Pi, Lekang Wen, Mi Wang
 
 We use satellite camera geometry to test whether features from different views identify the same point on the ground.
 
+<details>
+<summary>BibTeX</summary>
+
+```bibtex
+@inproceedings{luo2026geometric,
+  title     = {Geometric Consistency Protocol for Foundation Model Features in Multi-View Satellite Imagery},
+  author    = {Luo, Qiyan and Yang, Jie and Pi, Yingdong and Wen, Lekang and Wang, Mi},
+  booktitle = {IEEE International Geoscience and Remote Sensing Symposium (IGARSS)},
+  year      = {2026},
+  eprint    = {2606.17564},
+  archivePrefix = {arXiv}
+}
+```
+
+</details>
+
 ## Projects
 
 <table>
 <tr>
 <td width="50%" valign="top">
-<a href="https://jay2002-whu.github.io/jelly-island/"><img src="./assets/game.svg" width="100%" alt="点击试玩果冻方块岛"></a><br>
+<a href="https://jay2002-whu.github.io/jelly-island/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/game-night.svg"><img src="./assets/game.svg" width="100%" alt="点击试玩果冻方块岛"></picture></a><br>
 <strong>Jelly Island · 果冻方块岛</strong><br>
 A 7 × 7 puzzle with daily challenges, nine levels and offline play.<br><br>
 <a href="https://jay2002-whu.github.io/jelly-island/"><strong>▶ Play</strong></a> · <a href="https://github.com/Jay2002-whu/jelly-island">Source</a> · <a href="https://github.com/Jay2002-whu/jelly-island/archive/refs/heads/main.zip">Offline ZIP</a>
 </td>
 <td width="50%" valign="top">
-<a href="https://github.com/Jay2002-whu/Jay2002-whu"><img src="https://raw.githubusercontent.com/Jay2002-whu/Jay2002-whu/2916332512124b2f372fdfb380e6885986a35f25/assets/wuhan-night.svg" width="100%" alt="武汉大学牌坊与夜幕中的江城"></a><br>
+<a href="https://github.com/Jay2002-whu/Jay2002-whu"><img src="./assets/wuhan-card.svg" width="100%" alt="昼夜双景像素江城：黄鹤楼、长江大桥与武汉大学牌坊"></a><br>
 <strong>Pixel Wuhan · 像素江城</strong><br>
-An animated SVG portrait of Wuhan, from the university gate to the Yangtze River.<br><br>
+Day &amp; night animated SVG portraits of Wuhan, from the university gate to the Yangtze River.<br><br>
 <a href="./assets/wuhan-day.svg">Day</a> · <a href="./assets/wuhan-night.svg">Night</a> · <a href="https://github.com/Jay2002-whu/Jay2002-whu/blob/main/generate.mjs">Generator</a>
 </td>
 </tr>
@@ -56,7 +72,10 @@ An animated SVG portrait of Wuhan, from the university gate to the Yangtze River
 
 ## Toolbox
 
-<img src="./assets/tools.svg" width="100%" alt="Python, C++, JavaScript · PyTorch, CUDA, 3DGS · GDAL, ArcGIS, RPC · Linux, Git, Actions">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/tools-night.svg">
+  <img src="./assets/tools.svg" width="100%" alt="Python, C++, JavaScript · PyTorch, CUDA, 3DGS · GDAL, ArcGIS, RPC · Linux, Git, Actions">
+</picture>
 
 <details>
 <summary><strong>Beyond Code &amp; Papers · 湖畔工作室</strong></summary>
@@ -69,14 +88,17 @@ The same little city appears in three views above and on the monitor here. [See 
 
 ## Commit Wuhan
 
-<img src="./assets/commits.svg" width="100%" alt="按月统计的公开提交量，楼高表示提交数，红旗标出最高月份">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/commits-night.svg">
+  <img src="./assets/commits.svg" width="100%" alt="按最近 12 个月滚动统计的公开提交量，楼高表示提交数，红旗标出最高月份">
+</picture>
 
 <details>
 <summary>How to read the skyline · 数据说明</summary>
 
-Each tower represents one month of public commits authored by <strong>Jay2002-whu</strong>. The tallest tower flies a red flag. A low riverside house or trees mark a zero month.
+Each tower represents one month of public commits authored by <strong>Jay2002-whu</strong> over a rolling 12-month window. The tallest tower flies a red flag. A low riverside house or trees mark a zero month.
 
-只统计本账号名下公开、非 Fork 仓库默认分支中，由本人账号署名的当年提交。按 UTC 作者日期归月，不含自动更新图表的机器人提交。楼高按当年峰值等比例缩放，亮窗随楼层增加。颜色按仓库主语言归类后，取当月提交量最多的一类，橙红代表 HTML，金色代表 JavaScript，蓝色代表 Python，紫色代表 C++，其余为青色。
+滚动统计最近 12 个月内，本账号名下公开、非 Fork 仓库默认分支中由本人账号署名的提交（跨年自动滑窗，不因新年归零）。按 UTC 作者日期归月，不含自动更新图表的机器人提交。楼高按窗口内峰值等比例缩放，亮窗随楼层增加。颜色按仓库主语言归类后，取当月提交量最多的一类，橙红代表 HTML，金色代表 JavaScript，蓝色代表 Python，紫色代表 C++，其余为青色。
 
 [统计脚本](https://github.com/Jay2002-whu/Jay2002-whu/blob/main/activity.mjs) · [每日更新记录](https://github.com/Jay2002-whu/Jay2002-whu/actions/workflows/skyline.yml)
 
