@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['activity.mjs', 'scenes.mjs', '.github/workflows/skyline.yml']
+    paths: ['README.md', 'activity.mjs', 'scenes.mjs', '.github/workflows/skyline.yml']
 permissions:
   contents: write
 concurrency:
