@@ -6,23 +6,26 @@
 </p>
 
 <p align="center">
-  <a href="#research">Research</a>　·　<a href="#selected-publication">Paper</a>　·　<a href="#projects">Projects</a>　·　<a href="#toolbox">Tools</a>　·　<a href="#commit-wuhan">Wuhan</a>　·　<a href="mailto:yangjie1@whu.edu.cn">Email</a><!-- 　·　<a href="https://orcid.org/0000-0000-0000-0000">ORCID</a> -->　·　<a href="https://jay2002-whu.github.io/jelly-island/"><strong>▶ Play</strong></a>
+  <a href="#research">Research</a>　·　<a href="#selected-publication">Paper</a>　·　<a href="#projects">Projects</a>　·　<a href="#toolbox">Tools</a>　·　<a href="#commit-wuhan">Wuhan</a>　·　<a href="https://jay2002-whu.github.io/jelly-island/"><strong>▶ Jelly Island</strong></a>
 </p>
 
 <p align="center">
-  <strong>Hi, I’m Jay2002-whu.</strong> I study 3D city reconstruction at <a href="https://www.whu.edu.cn/"><strong>Wuhan University</strong></a>.<br>
+  <strong>Hi, I’m Jay2002-whu</strong>　·　<a href="https://www.whu.edu.cn/"><strong>Wuhan University</strong></a><br>
   How accurately can we recover a building’s height from a handful of satellite or aerial images?
 </p>
 
-<p align="center">我在武汉大学研究卫星与无人机影像三维重建，关注高斯泼溅如何还原建筑几何，以及如何检验重建精度。</p>
+<p align="center">
+  聚焦多视角卫星与无人机影像的高斯泼溅三维建模，以及地表与建筑几何精度检验。<br>
+  ✉ <code>yangjie1@whu.edu.cn</code><!-- 　·　ORCID: <a href="https://orcid.org/0000-0000-0000-0000"><code>0000-0000-0000-0000</code></a> -->
+</p>
 
 ## Research
 
 <table>
 <tr>
-<td width="33%" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/orbit-night.svg"><img src="./assets/orbit.svg" alt="卫星从不同视角观测城市" width="100%"></picture><br><strong>Satellite Imagery</strong><br>多视角卫星影像</td>
-<td width="34%" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/splats-night.svg"><img src="./assets/splats.svg" alt="从离散观测到三维城市场景" width="100%"></picture><br><strong>Gaussian Splatting</strong><br>三维高斯重建</td>
-<td width="33%" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/height-night.svg"><img src="./assets/height.svg" alt="对照参考高程测量建筑高度" width="100%"></picture><br><strong>Geometric Accuracy</strong><br>地表与建筑精度评价</td>
+<td width="33%" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Jay2002-whu/Jay2002-whu/main/assets/orbit-night.svg?v=2"><img src="https://raw.githubusercontent.com/Jay2002-whu/Jay2002-whu/main/assets/orbit.svg?v=2" alt="卫星从不同视角观测城市" width="100%"></picture><br><strong>Satellite Imagery</strong><br>多视角卫星影像</td>
+<td width="34%" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Jay2002-whu/Jay2002-whu/main/assets/splats-night.svg?v=2"><img src="https://raw.githubusercontent.com/Jay2002-whu/Jay2002-whu/main/assets/splats.svg?v=2" alt="从离散观测到三维城市场景" width="100%"></picture><br><strong>Gaussian Splatting</strong><br>三维高斯重建</td>
+<td width="33%" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Jay2002-whu/Jay2002-whu/main/assets/height-night.svg?v=2"><img src="https://raw.githubusercontent.com/Jay2002-whu/Jay2002-whu/main/assets/height.svg?v=2" alt="对照参考高程测量建筑高度" width="100%"></picture><br><strong>Geometric Accuracy</strong><br>地表与建筑精度评价</td>
 </tr>
 </table>
 
@@ -56,16 +59,16 @@ We use satellite camera geometry to test whether features from different views i
 <table>
 <tr>
 <td width="50%" valign="top">
-<a href="https://jay2002-whu.github.io/jelly-island/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/game-night.svg"><img src="./assets/game.svg" width="100%" alt="点击试玩果冻方块岛"></picture></a><br>
+<a href="https://jay2002-whu.github.io/jelly-island/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Jay2002-whu/Jay2002-whu/main/assets/game-night.svg?v=2"><img src="https://raw.githubusercontent.com/Jay2002-whu/Jay2002-whu/main/assets/game.svg?v=2" width="100%" alt="点击试玩果冻方块岛"></picture></a><br>
 <strong>Jelly Island · 果冻方块岛</strong><br>
 A 7 × 7 puzzle with daily challenges, nine levels and offline play.<br><br>
-<a href="https://jay2002-whu.github.io/jelly-island/"><strong>▶ Play</strong></a> · <a href="https://github.com/Jay2002-whu/jelly-island">Source</a> · <a href="https://github.com/Jay2002-whu/jelly-island/archive/refs/heads/main.zip">Offline ZIP</a>
+<a href="https://jay2002-whu.github.io/jelly-island/"><strong>▶ Jelly Island</strong></a> · <a href="https://github.com/Jay2002-whu/jelly-island">Source</a> · <a href="https://github.com/Jay2002-whu/jelly-island/archive/refs/heads/main.zip">Offline ZIP</a>
 </td>
 <td width="50%" valign="top">
-<a href="https://github.com/Jay2002-whu/Jay2002-whu"><img src="./assets/wuhan-card.svg" width="100%" alt="昼夜双景像素江城：黄鹤楼、长江大桥与武汉大学牌坊"></a><br>
+<a href="https://github.com/Jay2002-whu/Jay2002-whu/blob/main/generate.mjs"><img src="https://raw.githubusercontent.com/Jay2002-whu/Jay2002-whu/main/assets/wuhan-card.svg?v=2" width="100%" alt="昼夜双景像素江城：黄鹤楼、长江大桥与武汉大学牌坊"></a><br>
 <strong>Pixel Wuhan · 像素江城</strong><br>
 Day &amp; night animated SVG portraits of Wuhan, from the university gate to the Yangtze River.<br><br>
-<a href="./assets/wuhan-day.svg">Day</a> · <a href="./assets/wuhan-night.svg">Night</a> · <a href="https://github.com/Jay2002-whu/Jay2002-whu/blob/main/generate.mjs">Generator</a>
+<a href="https://github.com/Jay2002-whu/Jay2002-whu/blob/main/assets/wuhan-day.svg">Day</a> · <a href="https://github.com/Jay2002-whu/Jay2002-whu/blob/main/assets/wuhan-night.svg">Night</a> · <a href="https://github.com/Jay2002-whu/Jay2002-whu/blob/main/generate.mjs">Generator</a>
 </td>
 </tr>
 </table>
@@ -73,14 +76,14 @@ Day &amp; night animated SVG portraits of Wuhan, from the university gate to the
 ## Toolbox
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/tools-night.svg">
-  <img src="./assets/tools.svg" width="100%" alt="Python, C++, JavaScript · PyTorch, CUDA, 3DGS · GDAL, ArcGIS, RPC · Linux, Git, Actions">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Jay2002-whu/Jay2002-whu/main/assets/tools-night.svg?v=2">
+  <img src="https://raw.githubusercontent.com/Jay2002-whu/Jay2002-whu/main/assets/tools.svg?v=2" width="100%" alt="Python, C++, JavaScript · PyTorch, CUDA, 3DGS · GDAL, ArcGIS, RPC · Linux, Git, Actions">
 </picture>
 
 <details>
 <summary><strong>Beyond Code &amp; Papers · 湖畔工作室</strong></summary>
 
-<p align="center"><img src="./assets/studio.svg" width="100%" alt="想象中的东湖工作室，屏幕上是城市重建模型"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/Jay2002-whu/Jay2002-whu/main/assets/studio.svg?v=2" width="100%" alt="想象中的东湖工作室，屏幕上是城市重建模型"></p>
 
 The same little city appears in three views above and on the monitor here. [See how the scenes are drawn](https://github.com/Jay2002-whu/Jay2002-whu/blob/main/scenes.mjs).
 
@@ -89,8 +92,8 @@ The same little city appears in three views above and on the monitor here. [See 
 ## Commit Wuhan
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/commits-night.svg">
-  <img src="./assets/commits.svg" width="100%" alt="按最近 12 个月滚动统计的公开提交量，楼高表示提交数，红旗标出最高月份">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Jay2002-whu/Jay2002-whu/main/assets/commits-night.svg?v=2">
+  <img src="https://raw.githubusercontent.com/Jay2002-whu/Jay2002-whu/main/assets/commits.svg?v=2" width="100%" alt="按最近 12 个月滚动统计的公开提交量，楼高表示提交数，红旗标出最高月份">
 </picture>
 
 <details>
@@ -104,4 +107,4 @@ Each tower represents one month of public commits authored by <strong>Jay2002-wh
 
 </details>
 
-<p align="center"><img src="./assets/east-lake.svg" width="100%" alt="东湖日落 · From pixels to the real world"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/Jay2002-whu/Jay2002-whu/main/assets/east-lake.svg?v=2" width="100%" alt="东湖日落 · From pixels to the real world"></p>
