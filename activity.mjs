@@ -14,14 +14,16 @@ async function* paginate(path){
  }
 }
 for await(const repo of paginate('/users/'+name+'/repos?type=owner')){
- if(repo.private||repo.fork||repo.owner.login!==name||!repo.size)continue;
- const query=new URLSearchParams({author:name,sha:repo.default_branch,since:year+'-01-01T00:00:00Z',until:(year+1)+'-01-01T00:00:00Z'});
+ if(repo.private||repo.fork||repo.owner.login!==name)continue;
+ console.log(repo.full_name,repo.default_branch);
+ const query=new URLSearchParams({sha:repo.default_branch,since:year+'-01-01T00:00:00Z',until:(year+1)+'-01-01T00:00:00Z'});
  for await(const c of paginate('/repos/'+repo.full_name+'/commits?'+query)){
-  if(c.author?.login!==name)continue;
+  if(c.author?.id!==188536719)continue;
   const d=new Date(c.commit.author.date);if(d.getUTCFullYear()!==year)continue;
   const month=d.getUTCMonth(),lang=repo.language||'Other',map=languages[month];
   counts[month]++;map.set(lang,(map.get(lang)||0)+1);
  }
 }
 console.log(year,counts);
+if(year===2026&&!counts.some(Boolean))throw Error('No 2026 activity found, leaving the previous chart unchanged');
 skyline(year,counts,languages.map(map=>[...map].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]))[0]?.[0]));
