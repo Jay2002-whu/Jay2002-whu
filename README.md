@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/wuhan-night.svg?v=whu">
-    <img src="./assets/wuhan-day.svg?v=whu" width="100%" alt="Jay2002-whu · 武汉大学牌坊与黄鹤楼，卫星掠过江面，列车驶过长江">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Jay2002-whu/Jay2002-whu/2916332512124b2f372fdfb380e6885986a35f25/assets/wuhan-night.svg?v=whu">
+    <img src="https://raw.githubusercontent.com/Jay2002-whu/Jay2002-whu/2916332512124b2f372fdfb380e6885986a35f25/assets/wuhan-day.svg?v=whu" width="100%" alt="Jay2002-whu · 武汉大学牌坊与黄鹤楼，卫星掠过江面，列车驶过长江">
   </picture>
 </p>
 
@@ -26,7 +26,7 @@
 <details>
 <summary>江城导览 · Explore Wuhan</summary>
 
-- [江畔日景](./assets/wuhan-day.svg) · [灯火夜景](./assets/wuhan-night.svg) · [像素动画生成器](./generate.mjs)
+- [江畔日景](https://raw.githubusercontent.com/Jay2002-whu/Jay2002-whu/2916332512124b2f372fdfb380e6885986a35f25/assets/wuhan-day.svg) · [灯火夜景](https://raw.githubusercontent.com/Jay2002-whu/Jay2002-whu/2916332512124b2f372fdfb380e6885986a35f25/assets/wuhan-night.svg) · [像素动画生成器](./generate.mjs)
 - [卫星影像与三维重建相关仓库](https://github.com/Jay2002-whu?tab=repositories) · [果冻方块岛](https://jay2002-whu.github.io/jelly-island/)
 
 </details>
