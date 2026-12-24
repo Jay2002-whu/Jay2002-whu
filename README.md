@@ -65,7 +65,7 @@ A 7 × 7 puzzle with daily challenges, nine levels and offline play.<br><br>
 <a href="https://jay2002-whu.github.io/jelly-island/"><strong>▶ Jelly Island</strong></a> · <a href="https://github.com/Jay2002-whu/jelly-island">Source</a> · <a href="https://github.com/Jay2002-whu/jelly-island/archive/refs/heads/main.zip">Offline ZIP</a>
 </td>
 <td width="50%" valign="top">
-<a href="https://github.com/Jay2002-whu/Jay2002-whu/blob/main/generate.mjs"><img src="https://raw.githubusercontent.com/Jay2002-whu/Jay2002-whu/main/assets/wuhan-card.svg?v=2" width="100%" alt="昼夜双景像素江城：黄鹤楼、长江大桥与武汉大学牌坊"></a><br>
+<a href="https://github.com/Jay2002-whu/Jay2002-whu/blob/main/generate.mjs"><img src="https://raw.githubusercontent.com/Jay2002-whu/Jay2002-whu/main/assets/wuhan-card.svg?v=3" width="100%" alt="昼夜双景像素江城：黄鹤楼、长江大桥与武汉大学牌坊"></a><br>
 <strong>Pixel Wuhan · 像素江城</strong><br>
 Day &amp; night animated SVG portraits of Wuhan, from the university gate to the Yangtze River.<br><br>
 <a href="https://github.com/Jay2002-whu/Jay2002-whu/blob/main/assets/wuhan-day.svg">Day</a> · <a href="https://github.com/Jay2002-whu/Jay2002-whu/blob/main/assets/wuhan-night.svg">Night</a> · <a href="https://github.com/Jay2002-whu/Jay2002-whu/blob/main/generate.mjs">Generator</a>
@@ -76,8 +76,8 @@ Day &amp; night animated SVG portraits of Wuhan, from the university gate to the
 ## Toolbox
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Jay2002-whu/Jay2002-whu/main/assets/tools-night.svg?v=2">
-  <img src="https://raw.githubusercontent.com/Jay2002-whu/Jay2002-whu/main/assets/tools.svg?v=2" width="100%" alt="Python, C++, JavaScript · PyTorch, CUDA, 3DGS · GDAL, ArcGIS, RPC · Linux, Git, Actions">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Jay2002-whu/Jay2002-whu/main/assets/tools-night.svg?v=3">
+  <img src="https://raw.githubusercontent.com/Jay2002-whu/Jay2002-whu/main/assets/tools.svg?v=3" width="100%" alt="Python, C++, JavaScript · PyTorch, CUDA, 3DGS · GDAL, ArcGIS, RPC · Linux, Git, Actions">
 </picture>
 
 <details>
