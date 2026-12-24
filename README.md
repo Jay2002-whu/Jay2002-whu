@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/wuhan-night.svg">
-    <img src="./assets/wuhan-day.svg" width="100%" alt="Jay2002-whu · 武汉大学牌坊与黄鹤楼，卫星掠过江面，列车驶过长江">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/wuhan-night.svg?v=whu">
+    <img src="./assets/wuhan-day.svg?v=whu" width="100%" alt="Jay2002-whu · 武汉大学牌坊与黄鹤楼，卫星掠过江面，列车驶过长江">
   </picture>
 </p>
 
