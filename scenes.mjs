@@ -9,8 +9,29 @@ function label(x,y,size,str,c=ink,align='middle'){data+='<text shape-rendering="
 const open=(x=0,y=0,cl='')=>data+='<g transform="translate('+x+' '+y+')"><g class="'+cl+'">';
 const close=()=>data+='</g></g>';
 function save(name,w,h,desc,extra=''){
+const packed=data.replace(/(?:<path fill="#[0-9a-f]{6}" d="M-?\d+ -?\d+h\d+v\d+h-\d+z"\/>){4,}/g,chunk=>{
+ const grid=new Map();
+ for(const [,col,x,y,rw,rh] of chunk.matchAll(/fill="(#[0-9a-f]{6})" d="M(-?\d+) (-?\d+)h(\d+)v(\d+)h-\d+z"/g)){
+  for(let j=+y;j<+y + +rh;j++){
+   let row=grid.get(j);if(!row){row=new Map();grid.set(j,row)}
+   for(let i=+x;i<+x + +rw;i++)row.set(i,col);
+  }
+ }
+ const buckets={};
+ for(const [y,row] of grid){
+  const keys=[...row.keys()].sort((a,b)=>a-b);
+  for(let i=0;i<keys.length;){
+   const x=keys[i],col=row.get(x);let span=1;
+   while(row.get(x+span)===col)span++;
+   (buckets[col]??=[]).push('M'+x+' '+y+'h'+span+'v1h-'+span+'z');
+   i+=span;
+  }
+ }
+ const out=Object.entries(buckets).map(([c,ps])=>'<path fill="'+c+'" d="'+ps.join('')+'"/>').join('');
+ return out.length<chunk.length?out:chunk;
+});
 const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+w*3+'" height="'+h*3+'" viewBox="0 0 '+w+' '+h+'" shape-rendering="crispEdges" role="img" aria-label="'+desc+'"><style>'+
-'@keyframes bob{to{transform:translateY(-3px)}}@keyframes glint{to{opacity:.24}}@keyframes wind{to{transform:translateX(10px)}}@keyframes scan{to{transform:translateY(37px)}}.float{animation:bob 2s steps(3) infinite alternate}.glow{animation:glint 1.9s steps(4) infinite alternate}.drift{animation:wind 7s steps(10) infinite alternate}.scan{animation:scan 3s steps(37) infinite alternate}@media(prefers-reduced-motion:reduce){g{animation:none!important}}</style>'+extra+data+'</svg>';
+'@keyframes bob{to{transform:translateY(-3px)}}@keyframes glint{to{opacity:.24}}@keyframes wind{to{transform:translateX(10px)}}@keyframes scan{to{transform:translateY(37px)}}.float{animation:bob 2s steps(3) infinite alternate}.glow{animation:glint 1.9s steps(4) infinite alternate}.drift{animation:wind 7s steps(10) infinite alternate}.scan{animation:scan 3s steps(37) infinite alternate}@media(prefers-reduced-motion:reduce){g{animation:none!important}}</style>'+extra+packed+'</svg>';
 writeFileSync('assets/'+name+'.svg',svg);data='';
 }
 function sun(x,y,r,c){for(let i=-r;i<=r;i++){let a=Math.round(Math.sqrt(r*r-i*i));rect(x-a,y+i,2*a+1,1,c)}}
@@ -40,8 +61,10 @@ function cityscape(dark=false){
  block(x-1,y-1,w+1,3,dark?'d46a43':'fb8a54',dark?'a64336':red,dark?'5c2e2c':wood)}
  for(let [x,y] of [[36,72],[54,85],[100,85],[90,90],[110,67]]){rect(x,y-5,2,7,wood);sun(x,y-7,4,dark?'1d646b':teal);rect(x-2,y-9,3,3,dark?'459e91':mint)}
 }
+// Only rebuild static profile artwork when scenes.mjs is executed directly (not when imported by activity.mjs).
+const buildStatic=Boolean(process.argv[1]?.endsWith('scenes.mjs'));
 // Three research views (day and dark-mode variants).
-for(const dark of [false,true]){
+if(buildStatic)for(const dark of [false,true]){
  seed=27;
  const suffix=dark?'-night':'';
  for(let k=0;k<3;k++){
@@ -74,7 +97,6 @@ for(const dark of [false,true]){
  }
 }
 // East Lake in the evening.
-seed=409;
 function lake(w){
  const palette=['7b89b7','a9a3c2','e8b0ab','ffbe95','ffda9d','ffe6b0'];
  palette.forEach((c,j)=>rect(0,j*9,w,10,c));
@@ -89,6 +111,8 @@ function lake(w){
  pine(x,60+random(6),18+random(12),i%3?ink:blue)}
  for(let i=0;i<4;i++){let x=w/2+31+i*9,y=19+random(9);rect(x,y,2,1,ink);rect(x+2,y+1,2,1,ink);rect(x+4,y,2,1,ink)}
 }
+if(buildStatic){
+seed=409;
 lake(480);
 for(let x of [34,58,393,421]){rect(x,49,23,17,wood);for(let j=0;j<5;j++)rect(x+3-j,44+j,17+2*j,2,red);rect(x-2,50,27,2,ink);for(let i=0;i<3;i++)rect(x+3+6*i,54,4,6,gold)}
 for(let x of [9,20,83,105,378,454,471])pine(x,79,24+random(14),ink);
@@ -127,6 +151,7 @@ rect(268,104,24,9,cream);rect(272,105,17,6,wood);rect(263,99,18,17,white);rect(2
 open(0,0,'float');rect(269,90,2,6,cream);rect(271,86,2,4,cream);rect(276,88,2,7,cream);close();
 rect(7,93,14,13,red);for(let i=0;i<9;i++)rect(5+random(17),81+random(9),4,8,random(2)?mint:teal);
 save('studio',320,135,'An imagined research desk by East Lake');
+}
 // Rolling 12-month public commit skyline (day and dark-mode variants).
 export function skyline(period,counts,langs,months='JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC'.split(' ')){
  const total=counts.reduce((n,v)=>n+v,0),peak=Math.max(...counts);
@@ -173,6 +198,7 @@ export function skyline(period,counts,langs,months='JAN FEB MAR APR MAY JUN JUL 
  }
 }
 // Four pixel-art tool panels (day and dark-mode variants).
+if(buildStatic){
 for(const dark of [false,true]){
  for(let j=0;j<4;j++){
   const x=j%2*242,y=Math.floor(j/2)*55;
@@ -187,7 +213,7 @@ for(const dark of [false,true]){
   for(let k=0;k<5;k++)rect(11+2*Math.min(k,4-k),20+2*k,3,2,mint);
   open(0,0,'glow');rect(20,27,6,1,gold);close()}
   if(j===1){open(0,0,'float');block(8,22,11,11,gold,red,wood);close()}
-  if(j===2){for(let k=2;k>=0;k--){open(0,4*k);poly('6 21l13 -7 13 7 -13 7',[mint,'4a7ca8','2b4c6f'][k]);close()}rect(18,11,2,11,white);sun(19,13,4,red);rect(18,12,3,3,cream)}
+  if(j===2){const layers=dark?[mint,'4a7ca8','2b4c6f']:[teal,blue,ink];for(let k=2;k>=0;k--){open(0,4*k);poly('6 21l13 -7 13 7 -13 7',layers[k]);close()}rect(18,11,2,11,dark?white:ink);sun(19,13,4,red);rect(18,12,3,3,cream)}
   if(j===3){const pipe=dark?'8ab6d9':ink;rect(12,14,3,22,pipe);rect(13,24,12,2,pipe);rect(24,17,2,8,pipe);
   for(let [px,py] of [[13,14],[13,35],[25,17]]){sun(px,py,4,frame);sun(px,py,2,dark?gold:red)}}
   close()
@@ -239,8 +265,8 @@ for(const dark of [false,true]){
    for(let i=0;i<36;i++)r(96+random(102),random(46),1+(i%5===0?1:0),1,cream);
    dsc(143,19,10,cream);dsc(147,16,8,'1c2852');
   }else{
-   dsc(44,21,11,cream);
-   open(62,18,'drift');baseRect(0,0,26,2,white);baseRect(4,-2,16,2,white);baseRect(8,-4,9,2,white);close();
+   dsc(77,19,10,cream);
+   open(10,27,'drift');baseRect(0,0,22,2,white);baseRect(4,-2,13,2,white);close();
   }
   for(let x=0;x<200;x+=2){
    const top=50+Math.round(4*Math.sin(x/16+1)+2*Math.sin(x/7));
@@ -287,4 +313,5 @@ for(const dark of [false,true]){
  baseRect(6,6,26,11,ink);label(19,14,6,'DAY',cream);
  baseRect(162,6,32,11,ink);label(178,14,6,'NIGHT',gold);
  save('wuhan-card',200,96,'Pixel Wuhan · Day and Night animated SVG scenes');
+}
 }
