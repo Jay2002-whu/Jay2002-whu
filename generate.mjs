@@ -1,3 +1,4 @@
+import inscription from './inscription.mjs';
 // Rebuild the two standalone, script-free animated SVGs with node generate.mjs.
 import {writeFileSync} from 'node:fs';
 const glyphs={
@@ -103,8 +104,29 @@ function house(x,y,w){
  for(let j=0;j<8;j++){box(x+5-j,y-7+j,w-10+2*j,3,shadow);box(x+5-j,y-7+j,w-12+2*j,2,brick);for(let k=x+6-j;k<x+w-8+j;k+=5)box(k,y-7+j,2,1,'#ef8951')}
  box(x-2,y+2,w+4,2,ink);box(x+7,y-3,6,5,cream);box(x+8,y-2,4,4,shadow);box(x+9,y-2,2,3,sun)
 }
-for(let x of [28,58,88,359,389,419,449])house(x,125+rand(4),29);
-for(let x of [0,12,112,125,341,360,427,473])shrub(x,146,10);
+for(let x of [28,58,88,450])house(x,125+rand(4),29);
+for(let x of [0,12,112,125,336,458,473])shrub(x,146,10);
+// Wuhan University memorial arch, with the historic inscription read right to left.
+group('',397,146);
+const stone=c('fff4d8','ffe1a4'),edge=c('b6bfb7','9d806b'),shade=c('697989','474360'),tile=c('087279','097077');
+for(const [x,y,w] of [[-51,-30,22],[-30,-37,60],[29,-30,22]]){
+ box(x,y-1,w,17,shade);box(x,y,w,14,stone);
+ box(x,y+3,w,2,edge);box(x,y+14,w,1,edge);
+}
+for(const x of [-50,-29,29,50]){
+ const y=Math.abs(x)===50?-39:-46;
+ box(x-3,y+1,7,1-y,shade);box(x-2,y,5,-y,edge);
+ box(x-2,y+2,3,-y-3,stone);
+ for(const j of [1,3,6])box(x-3,y+j,7,1,edge);
+ box(x-4,-6,9,7,edge);box(x-3,-7,6,7,stone);
+ box(x-5,-2,11,3,shade);box(x-5,-3,10,2,stone);
+}
+for(const [x,y,w] of [[-54,-29,24],[-32,-36,64],[30,-29,24]]){
+ box(x,y+1,w,4,ink);box(x,y,w,3,tile);
+ for(let i=0;i<w;i+=3){box(x+i,y-1,2,2,'#4db2a1');box(x+i,y+3,1,1,cream)}
+}
+out+='<g shape-rendering="geometricPrecision" fill="#20273b">'+inscription.map((d,i)=>'<path transform="translate('+(-25+i*8.55)+' -23) scale(.0076 -.0076)" d="'+d+'"/>').join('')+'</g>';
+box(-56,0,112,2,stone);box(-57,2,114,1,shade);end();
 const water=c('4ba8bc','203758');
 box(0,147,480,83,water);
 for(let i=0;i<380;i++){
@@ -150,7 +172,7 @@ for(let x of [-22,8]){
 box(-7,-8,15,17,ink);box(-5,-6,11,13,sun);box(-4,-5,9,3,cream);box(-4,5,9,7,ink);box(-2,7,5,3,'#48cddd');box(0,-13,1,6,ink);box(-1,-14,3,3,'#ff6543');end();
 logo('JAY2002-WHU',42);
 for(let x of [115,365])shine(x,55,cream);
-const head='<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="690" viewBox="0 0 480 230" role="img" aria-label="Jay2002-whu · Wuhan riverside" shape-rendering="crispEdges"><style>';
+const head='<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="690" viewBox="0 0 480 230" role="img" aria-label="Jay2002-whu · Wuhan University and the Yangtze" shape-rendering="crispEdges"><style>';
 const css=`
 @keyframes passing{0%{transform:translateX(-640px)}100%{transform:translateX(0)}}
 @keyframes wind{to{transform:translateX(12px)}}
@@ -162,6 +184,7 @@ const css=`
 `;
 // Flatten opaque, static runs into horizontal spans by color. Animated layers stay independent.
 out=out.replace(/(?:<path [^>]+>){3,}/g,chunk=>{
+ if(chunk.includes('transform='))return chunk;
  const grid=new Map();
  for(const [,col,x,y,w,h] of chunk.matchAll(/fill="(#[a-f0-9]+)" d="M(-?[0-9]+) (-?[0-9]+)h([.0-9]+)v([.0-9]+)/g)){
   for(let j=+y;j<+y+Math.round(h);j++){
