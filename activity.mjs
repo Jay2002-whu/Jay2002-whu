@@ -22,8 +22,10 @@ async function* paginate(path){
   if(items.length<100)return;
  }
 }
+let repositories=0;
 for await(const repo of paginate('/users/'+name+'/repos?type=owner')){
  if(repo.private||repo.fork||repo.owner.login!==name)continue;
+ repositories++;
  console.log(repo.full_name,repo.default_branch);
  const query=new URLSearchParams({sha:repo.default_branch,since:sinceISO,until:untilISO});
  for await(const c of paginate('/repos/'+repo.full_name+'/commits?'+query)){
@@ -37,5 +39,5 @@ for await(const repo of paginate('/users/'+name+'/repos?type=owner')){
 }
 const period=slots[0].tag+' - '+slots[11].tag;
 console.log(period,counts);
-if(!counts.some(Boolean))throw Error('No activity found in '+period+', leaving the previous chart unchanged');
+if(!repositories)throw Error('No public source repositories returned, leaving the previous chart unchanged');
 skyline(period,counts,languages.map(map=>[...map].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]))[0]?.[0]),slots.map(s=>s.label));
